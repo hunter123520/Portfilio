@@ -192,22 +192,22 @@ export default function Home() {
                     Hard Skills
                     </span>
                     <div className='d-flex flex-row flex-wrap align-items-center justify-content-center w-100' style={{gap:"10px"}}>
-                    <Image alt="python" src={pythonimg} height={100} className='hardimg'/>
-                    <Image alt="react" src={reactimg} height={100} className='hardimg'/>
-                    <Image alt="html" src={htmlimg} height={100} className='hardimg'/>
-                    <Image alt="css" src={cssimg} height={100} className='hardimg'/>
-                    <Image alt="js" src={jsimg} height={100} className='hardimg'/>
-                    <Image alt="blender" src={blenderimg} height={100} className='hardimg'/>
-                    <Image alt="c" src={cimg} height={100} className='hardimg'/>
-                    <Image alt="figma" src={figmaimg} height={100} className='hardimg'/>
-                    <Image alt="java" src={javaimg} height={100} className='hardimg'/>
-                    <Image alt="flask" src={flaskimg} height={100} className='hardimg'/>
-                    <Image alt="latex" src={latex}height={100}  className='hardimg'/>
-                    <Image alt="numpy" src={numpy} height={100} className='hardimg'/>
-                    <Image alt="pytorch" src={pytorch} height={100} className='hardimg'/>
-                    <Image alt="pandas" src={pandas}  height={100} className='hardimg'/>
-                    <Image alt="matplotlib" src={matplotlib} height={100} className='hardimg'/>
-                    <Image alt="scikit" src={scikit} height={100} className='hardimg'/>
+                    <Image alt="python" src={"./Images/python.png"} height={100} className='hardimg'/>
+                    <Image alt="react" src={"./Images/react.png"} height={100} className='hardimg'/>
+                    <Image alt="html" src={"./Images/html.png"} height={100} className='hardimg'/>
+                    <Image alt="css" src={"./Images/css.png"} height={100} className='hardimg'/>
+                    <Image alt="js" src={"./Images/js.png"} height={100} className='hardimg'/>
+                    <Image alt="blender" src={"./Images/blender.png"} height={100} className='hardimg'/>
+                    <Image alt="c" src={"./Images/c.png"} height={100} className='hardimg'/>
+                    <Image alt="figma" src={"./Images/figma.png"} height={100} className='hardimg'/>
+                    <Image alt="java" src={"./Images/java.png"} height={100} className='hardimg'/>
+                    <Image alt="flask" src={ "./Images/flask.png"} height={100} className='hardimg'/>
+                    <Image alt="latex" src={"./Images/latex.png"}height={100}  className='hardimg'/>
+                    <Image alt="numpy" src={"./Images/numpy.png"} height={100} className='hardimg'/>
+                    <Image alt="pytorch" src={"./Images/pytorch.png"} height={100} className='hardimg'/>
+                    <Image alt="pandas" src={"./Images/pandas.png"}  height={100} className='hardimg'/>
+                    <Image alt="matplotlib" src={"./Images/matplotlib.png"} height={100} className='hardimg'/>
+                    <Image alt="scikit" src={"./Images/scikit.png"} height={100} className='hardimg'/>
                     </div>
                 </Container>
     
@@ -229,7 +229,7 @@ export default function Home() {
                     </span>
     
                     <div className='d-flex flex-row align-items-center justify-content-center flex-row-reverse projectHolder ' style={{gap:"25px",width:"85%"}}>
-                      <Image src={mlrimg}  alt="" className='projectimg'/>
+                      <Image src={"./Images/mlr.jpg"}  alt="" className='projectimg'/>
                       <div className='d-flex flex-column align-items-center justify-content-center projectcontent h-100' style={{gap:"10px",width:"50%"}}>
                             <span className='projecttitle'>
                             Malaria Classification using Federated Learning
