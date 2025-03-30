@@ -2,7 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    unoptimized: true,
+    // unoptimized: true,
+    loader: 'custom',
+    path: '/',
   },
     async redirects() {
       return [
