@@ -85,7 +85,7 @@ const Projects = () => {
                 </span>
 
                 <div className='d-flex flex-row align-items-center justify-content-center flex-row-reverse projectHolder ' style={{gap:"25px",width:"85%"}}>
-                  <Image src={mlrimg}  alt="" className='projectimg'/>
+                  <Image src={mlrimg}  alt="" />
                   <div className='d-flex flex-column align-items-center justify-content-center projectcontent h-100' style={{gap:"10px",width:"50%"}}>
                         <span className='projecttitle'>
                         Malaria Classification using Federated Learning
