@@ -6,91 +6,91 @@ import "./Styles/HomePage.css";
 import React from 'react';
 
 import { Button ,Avatar} from '@mui/material';
-import img1 from "./Images/Sellami.jpg";
-import me from "./Images/me.png";
-import pythonimg from "./Images/python.png";
-import reactimg from "./Images/react.png";
-import htmlimg from "./Images/html.png";
-import cssimg from "./Images/css.png";
-import jsimg from "./Images/js.png";
-import blenderimg from "./Images/blender.png";
-import figmaimg from "./Images/figma.png";
-import cimg from "./Images/c.png";
-import javaimg from "./Images/java.png";
-import flaskimg from "./Images/flask.png";
-import algebra from "./Images/algebradark.png";
-import stringimg from "./Images/StringDark2.png";
-import garbage from "./Images/garbagewhite.png";
-import buss from "./Images/buss.png";
-import roll from "./Images/roll.png";
-import loginimg from "./Images/login.png";
-import timetable from "./Images/timetable.png";
-import signin from "./Images/signin.png";
-import book from "./Images/book.png";
-import privateschool from "./Images/privateschool.png";
-import comp from "./Images/Comp.png";
-import systemexpert from "./Images/systemexpert.png";
-import b1 from "./Images/blender/b1.png";
-import b2 from "./Images/blender/b2.png";
-import b3 from "./Images/blender/b3.png";
-import b4 from "./Images/blender/b4.png";
-import b5 from "./Images/blender/b5.png";
-import GlassCop from "./Images/blender/GlassCop4.png";
-import LargeSpoon from "./Images/blender/LargeSpoon.png";
-import fork from "./Images/blender/Fork1.png";
-import knife from "./Images/blender/Knife3.png";
-import M9la from "./Images/blender/M9la.png";
-import Tbsi2 from "./Images/blender/Tbsi2.png";
-import Spoon1 from "./Images/blender/Spoon1.png";
-import Sinia from "./Images/blender/Sinia.png";
-import Bed1 from "./Images/blender/Bed1.png";
-import Bed4 from "./Images/blender/Bed4.png";
-import Carpet from "./Images/blender/Carpet.png";
-import CoffCup5 from "./Images/blender/CoffCup5.png";
-import CofferGlass2 from "./Images/blender/CofferGlass2.png";
-import Drawer4 from "./Images/blender/Drawer4.png";
-import FirstSceneTea from "./Images/blender/FirstSceneTea.png";
-import Kas1 from "./Images/blender/Kas1.png";
-import Korsy from "./Images/blender/Korsy.png";
-import Lamp9 from "./Images/blender/Lamp9.png";
-import Lamp10 from "./Images/blender/Lamp10.png";
-import Mond from "./Images/blender/Mond.png";
-import photocadre from "./Images/blender/photocadre.png";
-import Piano2 from "./Images/blender/Piano2.png";
-import s1 from "./Images/blender/s1.png";
-import Sa7n1 from "./Images/blender/Sa7n1.png";
-import untitled7 from "./Images/blender/untitled7.png";
-import Wall1 from "./Images/blender/Wall1.png";
-import Wall2 from "./Images/blender/Wall2.png";
-import Taj2 from "./Images/blender/Taj2.png";
-// import latex from "./Images/latex.png";
-// import numpy from "./Images/numpy.png";
-// import pytorch from "./Images/pytorch.png";
-// import pandas from "./Images/pandas.png";
-// import scikit from "./Images/scikit.png";
-// import matplotlib from "./Images/matplotlib.png";
+import img1 from "/public/Images/Sellami.jpg";
+import me from "/public/Images/me.png";
+import pythonimg from "/public/Images/python.png";
+import reactimg from "/public/Images/react.png";
+import htmlimg from "/public/Images/html.png";
+import cssimg from "/public/Images/css.png";
+import jsimg from "/public/Images/js.png";
+import blenderimg from "/public/Images/blender.png";
+import figmaimg from "/public/Images/figma.png";
+import cimg from "/public/Images/c.png";
+import javaimg from "/public/Images/java.png";
+import flaskimg from "/public/Images/flask.png";
+import algebra from "/public/Images/algebradark.png";
+import stringimg from "/public/Images/StringDark2.png";
+import garbage from "/public/Images/garbagewhite.png";
+import buss from "/public/Images/buss.png";
+import roll from "/public/Images/roll.png";
+import loginimg from "/public/Images/login.png";
+import timetable from "/public/Images/timetable.png";
+import signin from "/public/Images/signin.png";
+import book from "/public/Images/book.png";
+import privateschool from "/public/Images/privateschool.png";
+import comp from "/public/Images/Comp.png";
+import systemexpert from "/public/Images/systemexpert.png";
+import b1 from "/public/Images/blender/b1.png";
+import b2 from "/public/Images/blender/b2.png";
+import b3 from "/public/Images/blender/b3.png";
+import b4 from "/public/Images/blender/b4.png";
+import b5 from "/public/Images/blender/b5.png";
+import GlassCop from "/public/Images/blender/GlassCop4.png";
+import LargeSpoon from "/public/Images/blender/LargeSpoon.png";
+import fork from "/public/Images/blender/Fork1.png";
+import knife from "/public/Images/blender/Knife3.png";
+import M9la from "/public/Images/blender/M9la.png";
+import Tbsi2 from "/public/Images/blender/Tbsi2.png";
+import Spoon1 from "/public/Images/blender/Spoon1.png";
+import Sinia from "/public/Images/blender/Sinia.png";
+import Bed1 from "/public/Images/blender/Bed1.png";
+import Bed4 from "/public/Images/blender/Bed4.png";
+import Carpet from "/public/Images/blender/Carpet.png";
+import CoffCup5 from "/public/Images/blender/CoffCup5.png";
+import CofferGlass2 from "/public/Images/blender/CofferGlass2.png";
+import Drawer4 from "/public/Images/blender/Drawer4.png";
+import FirstSceneTea from "/public/Images/blender/FirstSceneTea.png";
+import Kas1 from "/public/Images/blender/Kas1.png";
+import Korsy from "/public/Images/blender/Korsy.png";
+import Lamp9 from "/public/Images/blender/Lamp9.png";
+import Lamp10 from "/public/Images/blender/Lamp10.png";
+import Mond from "/public/Images/blender/Mond.png";
+import photocadre from "/public/Images/blender/photocadre.png";
+import Piano2 from "/public/Images/blender/Piano2.png";
+import s1 from "/public/Images/blender/s1.png";
+import Sa7n1 from "/public/Images/blender/Sa7n1.png";
+import untitled7 from "/public/Images/blender/untitled7.png";
+import Wall1 from "/public/Images/blender/Wall1.png";
+import Wall2 from "/public/Images/blender/Wall2.png";
+import Taj2 from "/public/Images/blender/Taj2.png";
+import latex from "/public/Images/latex.png";
+import numpy from "/public/Images/numpy.png";
+import pytorch from "/public/Images/pytorch.png";
+import pandas from "/public/Images/pandas.png";
+import scikit from "/public/Images/scikit.png";
+import matplotlib from "/public/Images/matplotlib.png";
 // import { Link, useMatch, useResolvedPath, useLocation } from "react-router-dom";
 import GitHubIcon from '@mui/icons-material/GitHub';
-// import CV from "./Pdfs/CV.pdf";
+// import CV from "/public/Pdfs/CV.pdf";
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import FacebookIcon from '@mui/icons-material/Facebook';
-import pureimg from "./Images/pureenergy.png"
-import cyberimg from "./Images/CyberBull.png"
-import intrimg from "./Images/intr.jpg"
-import corrimg from "./Images/corr.png"
-import earimg from "./Images/ear.png"
-import medimg from "./Images/med.jpg"
-import babyimg from "./Images/baby.jpg"
-import frimg from "./Images/fr.png"
-import egimg from "./Images/eg.jpg"
-import arimg from "./Images/ar.png"
-import gsimg from "./Images/gs.jpg"
-import twimg from "./Images/tw.png"
-import fcimg from "./Images/fc.jpg"
-import indimg from "./Images/ind.jpg"
-import restimg from "./Images/rest.png"
-import itimg from "./Images/it.png"
-import mlrimg from "./Images/mlr.jpg"
+import pureimg from "/public/Images/pureenergy.png"
+import cyberimg from "/public/Images/CyberBull.png"
+import intrimg from "/public/Images/intr.jpg"
+import corrimg from "/public/Images/corr.png"
+import earimg from "/public/Images/ear.png"
+import medimg from "/public/Images/med.jpg"
+import babyimg from "/public/Images/baby.jpg"
+import frimg from "/public/Images/fr.png"
+import egimg from "/public/Images/eg.jpg"
+import arimg from "/public/Images/ar.png"
+import gsimg from "/public/Images/gs.jpg"
+import twimg from "/public/Images/tw.png"
+import fcimg from "/public/Images/fc.jpg"
+import indimg from "/public/Images/ind.jpg"
+import restimg from "/public/Images/rest.png"
+import itimg from "/public/Images/it.png"
+import mlrimg from "/public/Images/mlr.jpg"
 import Link from 'next/link'
 import "./Styles/App.css"
 import dynamic from 'next/dynamic';
@@ -192,22 +192,22 @@ export default function Home() {
                     Hard Skills
                     </span>
                     <div className='d-flex flex-row flex-wrap align-items-center justify-content-center w-100' style={{gap:"10px"}}>
-                    <Image alt="python" src={"/Images/python.png"} height={100} className='hardimg'/>
-                    <Image alt="react" src={"/Images/react.png"} height={100} className='hardimg'/>
-                    <Image alt="html" src={"/Images/html.png"} height={100} className='hardimg'/>
-                    <Image alt="css" src={"/Images/css.png"} height={100} className='hardimg'/>
-                    <Image alt="js" src={"/Images/js.png"} height={100} className='hardimg'/>
-                    <Image alt="blender" src={"/Images/blender.png"} height={100} className='hardimg'/>
-                    <Image alt="c" src={"/Images/c.png"} height={100} className='hardimg'/>
-                    <Image alt="figma" src={"/Images/figma.png"} height={100} className='hardimg'/>
-                    <Image alt="java" src={"/Images/java.png"} height={100} className='hardimg'/>
-                    <Image alt="flask" src={ "/Images/flask.png"} height={100} className='hardimg'/>
-                    <Image alt="latex" src={"/Images/latex.png"}height={100}  className='hardimg'/>
-                    <Image alt="numpy" src={"/Images/numpy.png"} height={100} className='hardimg'/>
-                    <Image alt="pytorch" src={"/Images/pytorch.png"} height={100} className='hardimg'/>
-                    <Image alt="pandas" src={"/Images/pandas.png"}  height={100} className='hardimg'/>
-                    <Image alt="matplotlib" src={"/Images/matplotlib.png"} height={100} className='hardimg'/>
-                    <Image alt="scikit" src={"/Images/scikit.png"} height={100} className='hardimg'/>
+                    <Image alt="python" src={pythonimg} height={100} className='hardimg'/>
+                    <Image alt="react" src={reactimg} height={100} className='hardimg'/>
+                    <Image alt="html" src={htmlimg} height={100} className='hardimg'/>
+                    <Image alt="css" src={cssimg} height={100} className='hardimg'/>
+                    <Image alt="js" src={jsimg} height={100} className='hardimg'/>
+                    <Image alt="blender" src={blenderimg} height={100} className='hardimg'/>
+                    <Image alt="c" src={cimg} height={100} className='hardimg'/>
+                    <Image alt="figma" src={figmaimg} height={100} className='hardimg'/>
+                    <Image alt="java" src={javaimg} height={100} className='hardimg'/>
+                    <Image alt="flask" src={flaskimg} height={100} className='hardimg'/>
+                    <Image alt="latex" src={latex}height={100}  className='hardimg'/>
+                    <Image alt="numpy" src={numpy} height={100} className='hardimg'/>
+                    <Image alt="pytorch" src={pytorch} height={100} className='hardimg'/>
+                    <Image alt="pandas" src={pandas}  height={100} className='hardimg'/>
+                    <Image alt="matplotlib" src={matplotlib} height={100} className='hardimg'/>
+                    <Image alt="scikit" src={scikit} height={100} className='hardimg'/>
                     </div>
                 </Container>
     
@@ -229,7 +229,7 @@ export default function Home() {
                     </span>
     
                     <div className='d-flex flex-row align-items-center justify-content-center flex-row-reverse projectHolder ' style={{gap:"25px",width:"85%"}}>
-                      <Image src={"./Images/mlr.jpg"}  alt="" className='projectimg'/>
+                      <Image src={mlrimg}  alt="" className='projectimg'/>
                       <div className='d-flex flex-column align-items-center justify-content-center projectcontent h-100' style={{gap:"10px",width:"50%"}}>
                             <span className='projecttitle'>
                             Malaria Classification using Federated Learning
