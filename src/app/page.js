@@ -181,7 +181,7 @@ export default function Home() {
                   <Button className='cvbtn mt-4' variant="contained" startIcon={<FacebookIcon />} href='https://www.facebook.com/profile.php?id=100012502147526'>
                     Facebook
                   </Button>
-                    {/* <Button className='cvbtn mt-4' variant="contained" href={CV} download={"Sellami-CV"} target="_blank" rel="noreferrer" > Download my CV</Button> */}
+                    <Button className='cvbtn mt-4' variant="contained" href={"/Pdfs/CV.pdf"} download={"Sellami-CV"} target="_blank" rel="noreferrer" > Download my CV</Button>
                   
                     </div>
                     </div>
