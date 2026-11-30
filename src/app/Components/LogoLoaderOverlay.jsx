@@ -66,7 +66,6 @@ export default function LogoLoaderOverlay() {
   const eyeStrokeBRef = useRef(null);
   const eyeAuraRef = useRef(null);
   const eyeSonarRef = useRef(null);
-  const barFillRef = useRef(null);
 
   useEffect(() => {
     if (document.documentElement.classList.contains('skip-preloader')) {
@@ -82,8 +81,15 @@ export default function LogoLoaderOverlay() {
     let rafId = 0;
     let leaveTimer = 0;
     let dismissed = false;
-    const BUILD_MS = 1850;
+    const TOTAL_MS = 2350;
+    const MAX_WAIT_MS = 4500;
     const startTs = performance.now();
+    let pageReady = document.readyState === 'complete';
+
+    const onLoad = () => {
+      pageReady = true;
+    };
+    if (!pageReady) window.addEventListener('load', onLoad, { once: true });
 
     const triggerLeave = () => {
       if (dismissed) return;
@@ -102,19 +108,20 @@ export default function LogoLoaderOverlay() {
 
     const tick = (now) => {
       if (dismissed) return;
-      const p = Math.min(1, (now - startTs) / BUILD_MS);
+      const elapsed = now - startTs;
+      const p = Math.min(1, elapsed / TOTAL_MS);
 
       // 1. Bidirectional Top -> Bottom contour stroke trace
-      const u0 = easeOutQuad(range01(p, 0.00, 0.62));
-      const u1 = easeOutCubic(range01(p, 0.18, 0.48));
-      const u2 = easeOutCubic(range01(p, 0.34, 0.64));
+      const u0 = easeOutQuad(range01(p, 0.00, 0.45));
+      const u1 = easeOutCubic(range01(p, 0.14, 0.36));
+      const u2 = easeOutCubic(range01(p, 0.26, 0.48));
 
       applyBidirectional(w0fRef.current, w0bRef.current, PATH_META[0], u0);
       applyBidirectional(w1fRef.current, w1bRef.current, PATH_META[1], u1);
       applyBidirectional(w2fRef.current, w2bRef.current, PATH_META[2], u2);
 
       // 2. Smooth top -> bottom liquid body fill behind the trace
-      const sweepP = easeInOutQuad(range01(p, 0.18, 0.72));
+      const sweepP = easeInOutQuad(range01(p, 0.15, 0.54));
       const feather = 0.14;
       const edgePct = (-feather + sweepP * (1 + feather * 2)) * 100;
       const softStart = `${Math.max(0, Math.min(100, edgePct - feather * 100)).toFixed(2)}%`;
@@ -123,14 +130,14 @@ export default function LogoLoaderOverlay() {
       if (gs2Ref.current) gs2Ref.current.setAttribute('offset', softEnd);
 
       if (wireGroupRef.current) {
-        const wireFade = 1 - easeInOutCubic(range01(p, 0.60, 0.76));
+        const wireFade = 1 - easeInOutCubic(range01(p, 0.45, 0.58));
         wireGroupRef.current.style.opacity = wireFade.toFixed(4);
       }
 
-      // 3. Signature cyan eye trace & ignition at the end
-      const eyeTrace = easeOutCubic(range01(p, 0.66, 0.84));
+      // 3. Signature cyan eye trace & ignition at the end, then hold completed logo
+      const eyeTrace = easeOutCubic(range01(p, 0.50, 0.63));
       applyBidirectional(eyeStrokeFRef.current, eyeStrokeBRef.current, PATH_META[3], eyeTrace);
-      const eyeStrokeFade = 1 - easeInOutCubic(range01(p, 0.80, 0.93));
+      const eyeStrokeFade = 1 - easeInOutCubic(range01(p, 0.60, 0.70));
       if (eyeStrokeFRef.current) {
         eyeStrokeFRef.current.style.opacity = (
           eyeTrace > 0.001 ? parseFloat(eyeStrokeFRef.current.style.opacity || '1') * eyeStrokeFade : 0
@@ -142,7 +149,7 @@ export default function LogoLoaderOverlay() {
         ).toFixed(4);
       }
 
-      const eyeFillP = range01(p, 0.75, 0.91);
+      const eyeFillP = range01(p, 0.56, 0.68);
       if (eyeFillRef.current) {
         eyeFillRef.current.style.opacity = easeOutCubic(eyeFillP).toFixed(4);
       }
@@ -152,7 +159,7 @@ export default function LogoLoaderOverlay() {
       }
 
       if (eyeSonarRef.current) {
-        const sp = range01(p, 0.76, 1.0);
+        const sp = range01(p, 0.57, 0.80);
         if (sp > 0 && sp < 1) {
           const esp = easeOutCubic(sp);
           eyeSonarRef.current.setAttribute('r', (62 + esp * 185).toFixed(1));
@@ -164,14 +171,12 @@ export default function LogoLoaderOverlay() {
       }
 
       if (eyeAuraRef.current) {
-        eyeAuraRef.current.style.opacity = (easeOutCubic(range01(p, 0.76, 0.94)) * 0.9).toFixed(4);
+        const auraIn = easeOutCubic(range01(p, 0.57, 0.72));
+        const holdPulse = p >= 0.72 ? 0.88 + 0.12 * Math.sin((elapsed / 1000) * Math.PI * 2.2) : 1;
+        eyeAuraRef.current.style.opacity = (auraIn * 0.9 * holdPulse).toFixed(4);
       }
 
-      if (barFillRef.current) {
-        barFillRef.current.style.transform = `scaleX(${easeOutCubic(p).toFixed(4)})`;
-      }
-
-      if (p < 1) {
+      if (p < 1 || (!pageReady && elapsed < MAX_WAIT_MS)) {
         rafId = requestAnimationFrame(tick);
       } else {
         triggerLeave();
@@ -183,6 +188,7 @@ export default function LogoLoaderOverlay() {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       if (leaveTimer) clearTimeout(leaveTimer);
+      window.removeEventListener('load', onLoad);
       window.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -264,10 +270,6 @@ export default function LogoLoaderOverlay() {
             <use ref={eyeStrokeBRef} href="#plP3" fill="none" stroke="#3FF7EB" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" opacity="0" />
           </g>
         </svg>
-
-        <div className="site-preloader__track" aria-hidden="true">
-          <div ref={barFillRef} className="site-preloader__fill" />
-        </div>
       </div>
     </div>
   );
