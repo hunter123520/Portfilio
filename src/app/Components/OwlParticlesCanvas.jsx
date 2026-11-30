@@ -70,23 +70,40 @@ export default function OwlParticlesCanvas({ src }) {
       };
 
       for (let py = 0; py < sampleSize; py++) {
+        const v = py / sampleSize;
+        const borderY = Math.min(1, Math.min(v, 1 - v) / 0.11);
         for (let px = 0; px < sampleSize; px++) {
+          const u = px / sampleSize;
+          const borderX = Math.min(1, Math.min(u, 1 - u) / 0.09);
+          const ed = Math.hypot((u - 0.46) / 0.42, (v - 0.43) / 0.43);
+          const radialFade = Math.max(0, Math.min(1, 1 - (ed - 0.72) / 0.34));
+          const edgeFade = Math.min(radialFade, borderX, borderY);
+          if (edgeFade <= 0.03) continue;
+
           const i = (py * sampleSize + px) * 4;
           const r = data[i];
           const g = data[i + 1];
           const b = data[i + 2];
           const brightness = r * 0.299 + g * 0.587 + b * 0.114;
 
-          if (brightness > 26 && (b > 38 || g > 38 || r > 48)) {
-            const tx = pad + px * cell;
-            const ty = pad + py * cell;
+          const eyeDist = Math.hypot(u - 0.44, v - 0.39);
+          const isCyan = eyeDist < 0.17 && b > r + 16 && g > 105;
+          const isEmber = r > b + 20 && g > 50;
+
+          if (brightness > 28 && (isCyan || b > 40 || g > 40 || r > 50)) {
+            if (!isCyan && edgeFade < 0.85 && Math.random() > Math.pow(edgeFade, 1.35)) {
+              continue;
+            }
+
+            const drift = (1 - edgeFade) * 18 * canvasScale;
+            const tx = pad + px * cell + (drift > 0.2 ? (Math.random() - 0.5) * drift : 0);
+            const ty = pad + py * cell + (drift > 0.2 ? (Math.random() - 0.5) * drift : 0);
             const angle = Math.random() * Math.PI * 2;
             const dist = reducedMotion ? 0 : Math.random() * 14;
 
-            const isCyan = b > r + 12 && g > 80;
-            const isEmber = r > b + 24 && g > 55;
-            const alpha = isCyan ? 1 : Math.min(0.95, 0.32 + (brightness / 255) * 0.68);
-            const alphaStep = Math.max(3, Math.round(alpha * 10)) / 10;
+            const baseAlpha = isCyan ? 1 : Math.min(0.96, 0.34 + (brightness / 255) * 0.66);
+            const alpha = isCyan ? 1 : baseAlpha * (0.18 + 0.82 * edgeFade);
+            const alphaStep = Math.max(1, Math.round(alpha * 10)) / 10;
 
             let colorKey;
             if (isCyan) {
@@ -108,7 +125,7 @@ export default function OwlParticlesCanvas({ src }) {
               oy: ty,
               vx: 0,
               vy: 0,
-              r: (isCyan ? 2.0 : 1.05 + (brightness / 255) * 1.15) * canvasScale,
+              r: (isCyan ? 2.1 : (1.05 + (brightness / 255) * 1.15) * (0.58 + 0.42 * edgeFade)) * canvasScale,
               phase: Math.random() * Math.PI * 2,
             };
             nextParticles.push(p);

@@ -546,6 +546,8 @@ button {
   z-index: 2;
   cursor: crosshair;
   touch-action: pan-y;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 47% 46%, #000 56%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 72% at 47% 46%, #000 56%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
 }
 
 .owl-hint {
