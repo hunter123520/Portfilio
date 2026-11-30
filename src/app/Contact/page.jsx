@@ -8,7 +8,7 @@ export default function ContactPage() {
         <div className="container">
           <div className="section-head" style={{ marginBottom: 0 }}>
             <span className="section-tag">Direct Contact</span>
-            <h1 className="hero-title" style={{ fontSize: 'clamp(36px, 4.6vw, 62px)' }}>
+            <h1 className="hero-title page-banner__title">
               Let&apos;s <span className="hero-title__accent" style={{ display: 'inline' }}>Talk</span>
             </h1>
             <p className="section-lead">
@@ -24,10 +24,10 @@ export default function ContactPage() {
           <div className="enquire-grid">
             <div data-reveal="">
               <span className="section-tag">Get In Touch</span>
-              <h2 className="section-title" style={{ marginTop: 8 }}>
+              <h2 className="section-title" style={{ marginTop: '0.5rem' }}>
                 Please feel free to reach out
               </h2>
-              <p className="section-lead" style={{ marginTop: 12 }}>
+              <p className="section-lead" style={{ marginTop: '0.75rem' }}>
                 Based in {PROFILE.city} and available for remote contracts or
                 research teams worldwide.
               </p>

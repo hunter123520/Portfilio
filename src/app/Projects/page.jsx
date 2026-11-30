@@ -9,7 +9,7 @@ export default function ProjectsPage() {
         <div className="container">
           <div className="section-head" style={{ marginBottom: 0 }}>
             <span className="section-tag">Complete Project Vault</span>
-            <h1 className="hero-title" style={{ fontSize: 'clamp(36px, 4.6vw, 62px)' }}>
+            <h1 className="hero-title page-banner__title">
               My <span className="hero-title__accent" style={{ display: 'inline' }}>Projects</span>
             </h1>
             <p className="section-lead">

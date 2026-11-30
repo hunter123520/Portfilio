@@ -223,7 +223,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <h3 className="subhead-label" style={{ marginTop: 34 }}>
+            <h3 className="subhead-label" style={{ marginTop: '2.125rem' }}>
               Achievements &amp; Certifications
             </h3>
             <div className="honours-list">
@@ -388,7 +388,7 @@ export default function HomePage() {
               <h2 className="section-title">
                 Turn Your Ideas Into <span className="accent">Working Code</span>
               </h2>
-              <p className="section-lead" style={{ marginTop: 14 }}>
+              <p className="section-lead" style={{ marginTop: '0.875rem' }}>
                 Need industrial AI solutions, research collaboration, a full-stack React &amp; Flask app, Figma product design, or Blender visuals? Send a direct note and I will reply promptly.
               </p>
 

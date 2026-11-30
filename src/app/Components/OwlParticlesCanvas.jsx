@@ -31,8 +31,9 @@ export default function OwlParticlesCanvas({ src }) {
       if (!img.complete || !img.naturalWidth || destroyed) return;
 
       const rect = wrap.getBoundingClientRect();
-      logicalW = Math.max(280, Math.min(520, Math.round(rect.width || 460)));
+      logicalW = Math.max(240, Math.min(520, Math.round(rect.width || 460)));
       logicalH = logicalW;
+      const canvasScale = logicalW / 460;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = logicalW * dpr;
@@ -51,7 +52,7 @@ export default function OwlParticlesCanvas({ src }) {
       const data = octx.getImageData(0, 0, sampleSize, sampleSize).data;
 
       const nextParticles = [];
-      const pad = 16;
+      const pad = 16 * canvasScale;
       const drawArea = logicalW - pad * 2;
       const cell = drawArea / sampleSize;
 
@@ -84,7 +85,7 @@ export default function OwlParticlesCanvas({ src }) {
               oy: ty,
               vx: 0,
               vy: 0,
-              r: isCyan ? 1.85 : 0.95 + (brightness / 255) * 1.1,
+              r: (isCyan ? 1.85 : 0.95 + (brightness / 255) * 1.1) * canvasScale,
               color,
               alpha: isCyan ? 1 : Math.min(0.95, 0.32 + (brightness / 255) * 0.68),
               phase: Math.random() * Math.PI * 2,
@@ -96,12 +97,13 @@ export default function OwlParticlesCanvas({ src }) {
     };
 
     const scatterImpulse = (cx, cy) => {
+      const impR = 190 * (logicalW / 460);
       for (const p of particles) {
         const dx = p.x - cx;
         const dy = p.y - cy;
         const d = Math.hypot(dx, dy) || 1;
-        if (d < 190) {
-          const force = (1 - d / 190) * 22;
+        if (d < impR) {
+          const force = (1 - d / impR) * 22 * (logicalW / 460);
           p.vx += (dx / d) * force + (Math.random() - 0.5) * 4;
           p.vy += (dy / d) * force + (Math.random() - 0.5) * 4;
         }
@@ -114,7 +116,7 @@ export default function OwlParticlesCanvas({ src }) {
       t += 0.025;
       ctx.clearRect(0, 0, logicalW, logicalH);
 
-      const radius = pointer.down ? 140 : 96;
+      const radius = (pointer.down ? 140 : 96) * (logicalW / 460);
       const spring = 0.075;
       const damp = 0.84;
 

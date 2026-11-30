@@ -7,7 +7,7 @@ export default function BrandEmblem({ size = 42, className = '' }) {
       alt="Sellami S-Owl Emblem"
       width={size}
       height={size}
-      style={{ width: size, height: size }}
+      style={{ '--emblem-size': `${size / 16}rem` }}
       className={className}
     />
   );

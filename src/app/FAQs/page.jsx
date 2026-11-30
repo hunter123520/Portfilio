@@ -7,7 +7,7 @@ export default function FAQsPage() {
         <div className="container">
           <div className="section-head" style={{ marginBottom: 0 }}>
             <span className="section-tag">Frequently Asked Questions</span>
-            <h1 className="hero-title" style={{ fontSize: 'clamp(36px, 4.6vw, 62px)' }}>
+            <h1 className="hero-title page-banner__title">
               Questions &amp; <span className="hero-title__accent" style={{ display: 'inline' }}>Answers</span>
             </h1>
             <p className="section-lead">
@@ -34,7 +34,7 @@ export default function FAQsPage() {
             ))}
           </div>
 
-          <div className="hero-actions" style={{ marginTop: 40 }}>
+          <div className="hero-actions" style={{ marginTop: '2.5rem' }}>
             <a className="btn-ember" href="/Contact/">
               Go to Contact Form
             </a>
