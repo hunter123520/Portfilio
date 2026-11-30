@@ -12,7 +12,7 @@ export const PROFILE = {
   email: 'sellami.sg@gmail.com',
   academicEmail: 'sellami.mohammedabdelhadi@univ-ouargla.dz',
   cvUrl: '/Pdfs/CV.pdf',
-  brandLogo: '/media/sellami-logo.webp',
+  brandLogo: '/media/sellami-logo.svg',
   owlParticles: '/media/owl-particles.webp',
   owlFooter: '/media/owl-footer.webp',
   avatar: '/media/me-avatar.webp',
