@@ -1,6 +1,7 @@
 import Header from './Components/Header';
 import Footer from './Components/Footer';
 import ScrollMotion from './Components/ScrollMotion';
+import LogoLoaderOverlay from './Components/LogoLoaderOverlay';
 import './portfolio.css';
 
 export const metadata = {
@@ -31,7 +32,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -39,8 +40,15 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;0,900;1,700&display=swap"
           rel="stylesheet"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var isReload=n&&n.type==='reload';var sameOrigin=document.referrer&&new URL(document.referrer).origin===location.origin;if(!isReload&&sameOrigin&&sessionStorage.getItem('s_owl_loaded')){document.documentElement.classList.add('skip-preloader');}sessionStorage.setItem('s_owl_loaded','1');}catch(e){}",
+          }}
+        />
       </head>
       <body>
+        <LogoLoaderOverlay />
         <Header />
         <main id="top">{children}</main>
         <Footer />

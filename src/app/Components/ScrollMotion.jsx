@@ -8,22 +8,44 @@ export default function ScrollMotion() {
     const progressEl = document.querySelector('[data-scroll-progress]');
     const navEl = document.querySelector('.site-nav');
 
-    // 1. Scroll progress rail & header scrolled state
-    const onScroll = () => {
+    // Cache scrollable range outside scroll handler to avoid forced layout reads during scroll
+    let maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    let scrollRaf = 0;
+
+    const measureScrollBounds = () => {
+      maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      updateScrollUI();
+    };
+
+    const updateScrollUI = () => {
+      scrollRaf = 0;
       const sy = window.scrollY || 0;
       if (navEl) navEl.classList.toggle('is-scrolled', sy > 24);
       if (progressEl) {
-        const maxScroll = Math.max(
-          1,
-          document.documentElement.scrollHeight - window.innerHeight
-        );
         const p = Math.min(1, Math.max(0, sy / maxScroll));
         progressEl.style.transform = `scaleX(${p.toFixed(4)})`;
       }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollUI);
+    };
+
+    updateScrollUI();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', measureScrollBounds, { passive: true });
+
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measureScrollBounds);
+      ro.observe(document.body);
+    }
 
     // 2. Scroll-triggered reveals
     const revealEls = [...document.querySelectorAll('[data-reveal]')];
@@ -94,19 +116,36 @@ export default function ScrollMotion() {
       countEls.forEach(animateCount);
     }
 
-    // 4. Cursor-tracking spotlight glow on project cards & skill cards
+    // 4. Cursor-tracking spotlight glow on project cards & skill cards (rAF-throttled)
+    let ptrRaf = 0;
+    let lastCard = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    const flushPointer = () => {
+      ptrRaf = 0;
+      if (!lastCard) return;
+      const r = lastCard.getBoundingClientRect();
+      lastCard.style.setProperty('--mx', `${lastX - r.left}px`);
+      lastCard.style.setProperty('--my', `${lastY - r.top}px`);
+    };
+
     const onPointerMove = (e) => {
       const card = e.target.closest?.('.spotlight-card');
       if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      lastCard = card;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!ptrRaf) ptrRaf = requestAnimationFrame(flushPointer);
     };
     document.addEventListener('pointermove', onPointerMove, { passive: true });
 
     return () => {
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      if (ptrRaf) cancelAnimationFrame(ptrRaf);
+      if (ro) ro.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', measureScrollBounds);
       document.removeEventListener('pointermove', onPointerMove);
     };
   }, []);

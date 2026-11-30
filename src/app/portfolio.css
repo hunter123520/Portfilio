@@ -93,19 +93,18 @@ button {
   pointer-events: none;
 }
 
-/* Sticky glass navigation */
+/* Sticky dark navigation (avoids expensive per-frame backdrop-filter blur over scrolled cards) */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(6, 7, 7, 0.72);
-  backdrop-filter: blur(0.875rem);
+  background: rgba(6, 7, 7, 0.9);
   border-bottom: 1px solid transparent;
   transition: background 240ms var(--ease), border-color 240ms var(--ease);
 }
 
 .site-nav.is-scrolled {
-  background: rgba(6, 7, 7, 0.92);
+  background: rgba(6, 7, 7, 0.96);
   border-bottom-color: var(--line);
 }
 
@@ -129,7 +128,6 @@ button {
   height: var(--emblem-size, 2.625rem);
   object-fit: contain;
   border-radius: 0.625rem;
-  filter: drop-shadow(0 0 0.75rem rgba(233, 92, 49, 0.28));
   transition: transform 320ms var(--ease);
 }
 
@@ -1807,4 +1805,58 @@ button {
 .social-pill svg {
   width: 1.125rem;
   height: 1.125rem;
+}
+
+/* ================= S-OWL PRELOADER OVERLAY ================= */
+html.skip-preloader .site-preloader {
+  display: none !important;
+}
+
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(8, 211, 199, 0.09) 0%, rgba(6, 7, 7, 0) 56%),
+    #060707;
+  cursor: pointer;
+  transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+}
+
+.site-preloader.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.site-preloader__inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: min(21rem, 62vmin);
+}
+
+.site-preloader__svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.site-preloader__track {
+  width: 8.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(218, 224, 232, 0.14);
+  overflow: hidden;
+}
+
+.site-preloader__fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #08d3c7 0%, #3ff7eb 100%);
 }
