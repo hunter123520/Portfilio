@@ -1,82 +1,83 @@
-"use client"; // Required for Next.js App Router
+import { ALL_PROJECTS, BLENDER_GALLERY, PROFILE, PUBLICATIONS } from '../../data/portfolio';
+import { SocialIcon } from './SocialIcons';
+import BrandEmblem from './BrandEmblem';
 
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../Styles/Footer.css";
-import me1 from "../Images/meExpanded-transformed (1).jpeg";
-import logo from "../Images/logo1.png";
-import { Facebook, Twitter, GitHub, LinkedIn } from "@mui/icons-material";
-import IconButton from "@mui/material/IconButton";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-// Custom Link Component
-function CustomLink({ href, children, ...props }) {
-  const pathname = usePathname();
-  const isActive = pathname === href || pathname.startsWith(href);
-
+export default function Footer() {
   return (
-    <Link rel="prefetch" href={href} {...props} className={`but ${isActive ? "activebut" : "inactivebut"}`}>
-      {children}
-    </Link>
-  );
-}
-
-function Footer() {
-  return (
-    <div className="footer container-fluid text-white">
-      <img className="imgloft position-absolute" src={me1.src} alt="Profile" />
-      
-      <div className="row">
-        <div className="col pb-0 pe-5 pt-5 ps-5" style={{ height: "fit-content", zIndex: 5 }}>
-          <img className="img-fluid" src={logo.src} alt="Logo" style={{ width: "30%", height: "30%" }} />
-          <div className="font-weight-bold ps-4 pe-5">
-            Sellami Mohammed Abdelhadi | Programmer & IT Specialist  
-            Unlock the potential of your data with AI & web development. Let's turn your vision into reality.
+    <footer className="site-footer" id="footer">
+      <img
+        src={PROFILE.owlFooter}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={1200}
+        height={675}
+        className="site-footer__backdrop"
+      />
+      <div className="container site-footer__inner">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <a className="brand-mark" href="/">
+              <BrandEmblem size={50} className="brand-mark__img" />
+              <span className="brand-mark__text">
+                <strong>{PROFILE.name}</strong>
+                <small>{PROFILE.role}</small>
+              </span>
+            </a>
+            <p className="footer-brand__desc">
+              Applied AI research, industrial machine learning at SONATRACH, federated healthcare systems, full-stack React &amp; Flask web engineering, and Blender 3D scenes.
+            </p>
           </div>
 
-          <div className="p-4 h2" style={{ zIndex: 5 }}>
-            <div className="d-flex flex-row pt-3" style={{ gap: "25px", zIndex: 5 }}>
-              <CustomLink href="/Home">Home</CustomLink>
-              <CustomLink href="/Projects">Projects</CustomLink>
-              <CustomLink href="/FAQs">FAQs</CustomLink>
-              <CustomLink href="/Contact">Contact</CustomLink>
+          <div className="footer-cols">
+            <div>
+              <h3>Explore</h3>
+              <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/#publications">Research &amp; Papers ({PUBLICATIONS.length})</a></li>
+                <li><a href="/Projects/">All {ALL_PROJECTS.length} Projects</a></li>
+                <li><a href="/#blender">{BLENDER_GALLERY.length} Blender Renders</a></li>
+                <li><a href="/FAQs/">FAQs</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Direct</h3>
+              <ul>
+                <li><a href="/#about">About &amp; Experience</a></li>
+                <li><a href="/#skills">Skills &amp; Tech Stack</a></li>
+                <li><a href="/Contact/">Contact Page</a></li>
+                <li><a href={PROFILE.cvUrl} target="_blank" rel="noreferrer">Download CV (PDF)</a></li>
+              </ul>
             </div>
           </div>
-        </div>
 
-        <div className="col p-5" style={{ height: "fit-content", zIndex: 5 }}>
-          <div className="d-flex flex-row pt-3 justify-content-end" style={{ gap: "25px", zIndex: 5 }}>
-            <IconButton href="https://www.linkedin.com/in/mohammed-abdelhadi-sellami-241880209/" className="iconbutton" color="primary" aria-label="LinkedIn" style={{ color: "var(--white)" }}>
-              <LinkedIn fontSize="large" />
-            </IconButton>
-            <IconButton href="https://www.facebook.com/profile.php?id=100012502147526" className="iconbutton" color="primary" aria-label="Facebook" style={{ color: "var(--white)" }}>
-              <Facebook fontSize="large" />
-            </IconButton>
-            <IconButton href="https://twitter.com/XxHUNTERx5" className="iconbutton" color="primary" aria-label="Twitter" style={{ color: "var(--white)" }}>
-              <Twitter fontSize="large" />
-            </IconButton>
-            <IconButton href="https://github.com/hunter123520" className="iconbutton" color="primary" aria-label="Github" style={{ color: "var(--white)" }}>
-              <GitHub fontSize="large" />
-            </IconButton>
+          <div className="footer-connect">
+            <div className="social-row">
+              {PROFILE.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="social-pill"
+                >
+                  <SocialIcon name={s.label} />
+                </a>
+              ))}
+            </div>
+            <a className="footer-mail" href={`mailto:${PROFILE.email}`}>
+              {PROFILE.email}
+            </a>
+            <span className="footer-loc">{PROFILE.city} · {PROFILE.handle}</span>
           </div>
+        </div>
 
-          <div className="d-flex flex-row pt-3 justify-content-end" style={{ gap: "25px", zIndex: 5 }}>
-            <a className="but" href="mailto:philippe.fernandez.2002@gmail.com">philippe.fernandez.2002@gmail.com</a>
-          </div>
+        <div className="footer-bottom">
+          <span>&copy; 2026 {PROFILE.name}. All rights reserved.</span>
+          <span>Built with Next.js &amp; custom HTML5 Canvas particles</span>
         </div>
       </div>
-
-      <div className="row pt-0 pe-5 ps-5">
-        <hr className="col me-4 ms-4 mt-0 text-opi" />
-      </div>
-
-      <div className="row justify-content-md-center pb-2">
-        <div className="col-md-auto col-md-6 text-center text-opi">
-          Copyright © 2024 Sellami Mohammed Abdelhadi All rights reserved.
-        </div>
-      </div>
-    </div>
+    </footer>
   );
 }
-
-export default Footer;

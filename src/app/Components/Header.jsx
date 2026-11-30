@@ -1,53 +1,95 @@
-"use client"; // Required in Next.js App Router
+'use client';
 
-import Container from "react-bootstrap/Container";
-import Nav from "react-bootstrap/Nav";
-import Navbar from "react-bootstrap/Navbar";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../Styles/Header.css";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import logo from "../Images/logo1.png";
-import { Facebook, Twitter, GitHub, LinkedIn } from "@mui/icons-material";
-import IconButton from "@mui/material/IconButton";
+import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { PROFILE } from '../../data/portfolio';
+import BrandEmblem from './BrandEmblem';
 
-function CustomLink({ href, children, ...props }) {
-  const pathname = usePathname();
-  const isActive = href === "/" ? pathname === href : pathname.startsWith(href);
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/Projects/', label: 'Projects' },
+  { href: '/#publications', label: 'Research' },
+  { href: '/FAQs/', label: 'FAQs' },
+  { href: '/Contact/', label: 'Contact' },
+];
 
-  return (
-    <Link rel="prefetch" href={href} {...props} className={`${isActive ? "activatedLINK" : "inactive"} nav-link`}>
-      {children}
-    </Link>
-  );
-}
+export default function Header() {
+  const pathname = usePathname() || '/';
+  const [open, setOpen] = useState(false);
 
-function Header() {
-  const pathname = usePathname();
+  const isActive = (href) => {
+    if (href.startsWith('/#')) return false;
+    if (href === '/') return pathname === '/' || pathname === '/Home';
+    return pathname.toLowerCase().startsWith(href.toLowerCase().replace(/\/$/, ''));
+  };
 
   return (
-    <Navbar
-      bg="light"
-      expand="md"
-      bsPrefix="navbar"
-      className={pathname.includes("/About") ? "WhiteMode" : ""}
-    >
-      <Container fluid="sm">
-        <Navbar.Brand as={Link} href="/Home">
-          <img className="logo" src={logo.src} alt="logo" />
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto align-end justify-content-center" style={{width:"90%"}}>
-            <CustomLink href="/">Home</CustomLink>
-            <CustomLink href="/Projects">Projects</CustomLink>
-            <CustomLink href="/FAQs">FAQs</CustomLink>
-            <CustomLink href="/Contact">Contact</CustomLink>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className="site-nav">
+      <div className="scroll-progress" data-scroll-progress="" aria-hidden="true" />
+      <div className="container nav-inner">
+        <a className="brand-mark" href="/">
+          <BrandEmblem size={42} className="brand-mark__img" />
+          <span className="brand-mark__text">
+            <strong>{PROFILE.brandWord}</strong>
+            <small>{PROFILE.handle}</small>
+          </span>
+        </a>
+
+        <nav className="nav-menu" aria-label="Main navigation">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-cta-wrap">
+          <a className="btn-ember btn-sm" href="/#enquire">
+            Let&apos;s Talk
+          </a>
+          <button
+            type="button"
+            className="nav-burger"
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
+              {open ? (
+                <path d="M5 5l14 14M19 5L5 19" />
+              ) : (
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="nav-drawer" role="region" aria-label="Mobile menu">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`nav-drawer__link ${isActive(item.href) ? 'is-active' : ''}`}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="/#enquire"
+            className="btn-ember"
+            onClick={() => setOpen(false)}
+          >
+            Let&apos;s Talk
+          </a>
+        </div>
+      )}
+    </header>
   );
 }
-
-export default Header;

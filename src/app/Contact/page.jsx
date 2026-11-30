@@ -1,80 +1,67 @@
-'use client'
-import { useState } from 'react'
-import React, { useRef } from 'react';
-import emailjs from '@emailjs/browser';
-import Container from 'react-bootstrap/Container';
-import "../Styles/Contact.css"
+import { PROFILE } from '../../data/portfolio';
+import EnquiryForm from '../Components/EnquiryForm';
 
-const Contact = () => {
-    const [formStatus, setFormStatus] = useState('Send')
-    const form = useRef();
+export default function ContactPage() {
+  return (
+    <>
+      <section className="page-banner">
+        <div className="container">
+          <div className="section-head" style={{ marginBottom: 0 }}>
+            <span className="section-tag">Direct Contact</span>
+            <h1 className="hero-title" style={{ fontSize: 'clamp(36px, 4.6vw, 62px)' }}>
+              Let&apos;s <span className="hero-title__accent" style={{ display: 'inline' }}>Talk</span>
+            </h1>
+            <p className="section-lead">
+              Have a project, research collaboration, or software challenge? Send
+              your details below.
+            </p>
+          </div>
+        </div>
+      </section>
 
-    const onSubmit = (e) => {
-        if(formStatus==='Thanks for your feedback'){
-          e.target.reset()
-          setFormStatus('send')
-        }
-        else{
-          e.preventDefault()
-          setFormStatus('Submitting...')
-          
-         
-         
-          emailjs.sendForm("service_q3bsonc","template_40jiv6q", form.current, 'pfLh9sxMAF_ZV9wtT')
-          .then((result) => {
-              alert('success you email was sent successfully')
-          }, (error) => {
-              alert(error.message)
-          })
-          setFormStatus('Thanks for your feedback')
-          
-        }
-          
-        
-    }
-    return(
-      <div>
-      <div className='d-flex flex-column align-items-center justify-content-center flex-fill mainTitle w-100 mt-5 mb-5 pb-5'>
-            <span>Lets</span>
-            <span className='main squeeze'>Talk</span>
-        </div>
-      <div className="container-xxl mt-5 main-ctp mb-5 pb-5"  style={{height:"fit-content"}}>
-        
+      <section className="section-band">
+        <div className="container">
+          <div className="enquire-grid">
+            <div data-reveal="">
+              <span className="section-tag">Get In Touch</span>
+              <h2 className="section-title" style={{ marginTop: 8 }}>
+                Please feel free to reach out
+              </h2>
+              <p className="section-lead" style={{ marginTop: 12 }}>
+                Based in {PROFILE.city} and available for remote contracts or
+                research teams worldwide.
+              </p>
 
-      <h2 className="mb-3">Please feel free to talk :</h2>
-      <form ref={form} onSubmit={onSubmit}>
-        <div className="mb-3">
-          <label className="form-label" htmlFor="name">
-            Name
-          </label>
-          <input className="form-control" type="text" name="name" id="name" required />
+              <div className="enquire-facts">
+                <div className="enquire-fact">
+                  <span>Email</span>
+                  <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+                </div>
+                <div className="enquire-fact">
+                  <span>Academic Email</span>
+                  <a href={`mailto:${PROFILE.academicEmail}`}>{PROFILE.academicEmail}</a>
+                </div>
+                <div className="enquire-fact">
+                  <span>Role</span>
+                  <strong>{PROFILE.role}</strong>
+                </div>
+                <div className="enquire-fact">
+                  <span>Handle</span>
+                  <strong>{PROFILE.handle}</strong>
+                </div>
+                <div className="enquire-fact">
+                  <span>Resume PDF</span>
+                  <a href={PROFILE.cvUrl} target="_blank" rel="noreferrer">
+                    Download CV
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <EnquiryForm idPrefix="contact-page" />
+          </div>
         </div>
-        <div className="mb-3">
-          <label className="form-label" htmlFor="subject">
-            subject
-          </label>
-          <input className="form-control" type="text" name="subject" id="subject" required />
-        </div>
-        <div className="mb-3">
-          <label className="form-label" htmlFor="email">
-            Email
-          </label>
-          <input className="form-control" type="email" name="email" id="email" required />
-        </div>
-        <div className="mb-3">
-          <label className="form-label" htmlFor="message">
-            Message
-          </label>
-          <textarea className="form-control" name="message" id="message" required style={{height:"100px", padding:'1.5em'}}/>
-        </div>
-        <button className="btn btn-danger" type="submit" value='Send'>
-          {formStatus}
-        </button>
-      </form>
-    </div>
-    <div style={{height:"75px"}}></div>
-    </div>
-    );
+      </section>
+    </>
+  );
 }
-
-export default Contact
