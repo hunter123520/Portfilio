@@ -38,10 +38,6 @@ export default function ContactPage() {
                   <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
                 </div>
                 <div className="enquire-fact">
-                  <span>Academic Email</span>
-                  <a href={`mailto:${PROFILE.academicEmail}`}>{PROFILE.academicEmail}</a>
-                </div>
-                <div className="enquire-fact">
                   <span>Role</span>
                   <strong>{PROFILE.role}</strong>
                 </div>

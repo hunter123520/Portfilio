@@ -398,12 +398,8 @@ export default function HomePage() {
                   <strong>{PROFILE.city}</strong>
                 </div>
                 <div className="enquire-fact">
-                  <span>Direct Email</span>
+                  <span>Email</span>
                   <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-                </div>
-                <div className="enquire-fact">
-                  <span>University Research Email</span>
-                  <a href={`mailto:${PROFILE.academicEmail}`}>{PROFILE.academicEmail}</a>
                 </div>
                 <div className="enquire-fact">
                   <span>Curriculum Vitae</span>

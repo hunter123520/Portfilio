@@ -4,7 +4,7 @@ export default function BrandEmblem({ size = 42, className = '' }) {
   return (
     <img
       src={PROFILE.brandLogo}
-      alt="Sellami S-Owl Emblem"
+      alt="Sellami SG Emblem"
       width={size}
       height={size}
       style={{ '--emblem-size': `${size / 16}rem` }}

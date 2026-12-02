@@ -8,9 +8,8 @@ export const PROFILE = {
   phone: '+213 0698496703',
   university: 'Kasdi Merbah University Ouargla',
   teaching: 'Vacataire Teacher — Operating Systems (Sep 2024 – 2025)',
-  degree: 'PhD Researcher in Artificial Intelligence (2024 – Present) · M.Sc. AI & Data Science (17.89/20)',
+  degree: 'PhD Researcher in Artificial Intelligence (2024 – Present) · M.Sc. AI & Data Science',
   email: 'sellami.sg@gmail.com',
-  academicEmail: 'sellami.mohammedabdelhadi@univ-ouargla.dz',
   cvUrl: '/Pdfs/CV.pdf',
   brandLogo: '/media/sellami-logo.svg',
   owlParticles: '/media/owl-particles.webp',
@@ -79,7 +78,7 @@ export const EDUCATION = [
     title: 'Master of Science in Artificial Intelligence & Data Science',
     org: 'Kasdi Merbah University · Ouargla, Algeria',
     period: '2021 – 2024',
-    detail: 'Graduated with 17.89/20 overall average and 19.5/20 graduation project grade.',
+    detail: 'Specialized in machine learning, deep learning, federated learning, and applied data science research.',
   },
   {
     title: 'Bachelor of Science in Computer Science',
@@ -810,6 +809,6 @@ export const FAQS = [
   },
   {
     q: 'How many years of coding and research experience do you have?',
-    a: 'Over 6 years building software—starting from CS fundamentals in 2019 through my M.Sc. (17.89/20), 19 IEEE/international research works, university teaching, PhD research, and SONATRACH.',
+    a: 'Over 6 years building software—starting from CS fundamentals in 2019 through my M.Sc. in AI & Data Science, 19 IEEE/international research works, university teaching, PhD research, and SONATRACH.',
   },
 ];
